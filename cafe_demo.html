@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Demo</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+font-family:Arial;
+background:#f5e6d3;
+color:#4a1c1c;
+transition:.3s;
+}
+
+body.dark{
+background:#2b1b1b;
+color:#fff;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+background:#800020;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.theme-btn{
+padding:6px 12px;
+border:none;
+background:#f5e6d3;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* NAV */
+
+nav{
+background:#e8d3b3;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+nav a{
+padding:12px 18px;
+text-decoration:none;
+color:#4a1c1c;
+font-weight:bold;
+}
+
+nav a:hover{
+background:#d9bfa0;
+border-radius:4px;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+width:100%;
+height:420px;
+overflow:hidden;
+}
+
+.hero img{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:opacity 1s;
+}
+
+.hero img.active{
+opacity:1;
+}
+
+.hero-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:white;
+text-align:center;
+text-shadow:2px 2px 8px black;
+}
+
+.hero-text p{
+font-size:48px;
+font-weight:bold;
+}
+
+.menu-button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#f5e6d3;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* SECTION */
+
+section{
+padding:60px 20px;
+text-align:center;
+}
+
+section h2{
+margin-bottom:20px;
+color:#800020;
+}
+
+/* ABOUT */
+
+#about p{
+max-width:800px;
+margin:auto;
+line-height:1.7;
+}
+
+/* CONTACT */
+
+.contact{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.contact a{
+padding:12px 18px;
+background:#e8d3b3;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+color:#4a1c1c;
+}
+
+/* BESTSELLERS */
+
+.bestsellers{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.item{
+width:220px;
+background:#fff3e0;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 3px 8px rgba(0,0,0,.1);
+}
+
+.item img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.item p{
+padding:12px;
+font-weight:bold;
+}
+
+/* FEATURES */
+
+.features{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.feature{
+background:#fff3e0;
+padding:20px;
+border-radius:10px;
+max-width:260px;
+box-shadow:0 3px 8px rgba(0,0,0,.1);
+}
+
+/* GALLERY */
+
+.scroll-wrapper{
+overflow-x:auto;
+}
+
+.scroll-wrapper::-webkit-scrollbar{display:none;}
+
+.scroll-track{
+display:flex;
+gap:20px;
+padding:10px;
+}
+
+.scroll-track img{
+height:200px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* OFFERS */
+
+.offers div{
+background:#e8d3b3;
+margin:15px auto;
+padding:20px;
+max-width:500px;
+border-radius:10px;
+}
+
+/* REVIEWS */
+
+.reviews{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.review{
+background:#fff3e0;
+padding:20px;
+border-radius:10px;
+max-width:260px;
+}
+
+.stars{
+color:gold;
+margin-bottom:8px;
+}
+
+/* MAP */
+
+iframe{
+border:0;
+width:100%;
+height:350px;
+border-radius:10px;
+}
+
+/* ADDRESS */
+
+.address{
+margin-top:15px;
+font-size:14px;
+}
+
+/* MENU POPUP */
+
+.menu-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.menu-content{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:80%;
+max-height:80%;
+overflow:auto;
+}
+
+.menu-img{
+width:100%;
+margin-bottom:15px;
+border-radius:10px;
+}
+
+.menu-close{
+position:fixed;
+top:20px;
+right:20px;
+background:red;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.95);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:90%;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+width:50px;
+height:50px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+text-decoration:none;
+}
+
+.whatsapp-tip{
+position:fixed;
+bottom:75px;
+right:20px;
+background:#333;
+color:white;
+padding:6px 10px;
+border-radius:5px;
+font-size:12px;
+}
+
+/* TOP BUTTON */
+
+.top-btn{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#800020;
+color:white;
+padding:10px 14px;
+border-radius:50%;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+background:#800020;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Cafe Demo</h1>
+<button class="theme-btn" onclick="toggleTheme()">Theme</button>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<a href="#bestsellers">Bestsellers</a>
+<a href="#features">Why Visit Us</a>
+<a href="#gallery">Gallery</a>
+<a href="#offers">Offers</a>
+<a href="#reviews">Reviews</a>
+<a href="#location">Location</a>
+</nav>
+
+<section class="hero">
+
+<img src="https://i.ibb.co/rGdZ25dj/20260314-115144.jpg" class="active">
+<img src="https://i.ibb.co/DHdGz18V/20260314-115146.jpg">
+<img src="https://i.ibb.co/TFKhnXP/20260314-115149.jpg">
+
+<div class="hero-text">
+<p>It's a demo</p>
+<button class="menu-button" onclick="openMenu()">View Menu</button>
+</div>
+
+</section>
+
+<section id="about">
+<h2>About Us</h2>
+<p>
+Cafe Demo is a demonstration café website showing a modern café style design with menu,
+gallery, offers and reviews.
+</p>
+</section>
+
+<section id="contact">
+<h2>Quick Contact</h2>
+
+<div class="contact">
+<a href="tel:+911234567890">📞 Call</a>
+<a href="#location">📍 Map</a>
+<a href="https://wa.me/911234567890">💬 WhatsApp</a>
+</div>
+
+</section>
+
+<section id="bestsellers">
+
+<h2>Our Bestsellers</h2>
+
+<div class="bestsellers">
+
+<div class="item">
+<img src="https://i.ibb.co/GQ7qHPrf/20260314-115127.jpg">
+<p>Signature Coffee</p>
+</div>
+
+<div class="item">
+<img src="https://i.ibb.co/gLgsHVDV/20260314-115131.jpg">
+<p>Farmhouse Pizza</p>
+</div>
+
+<div class="item">
+<img src="https://i.ibb.co/G4HYTp5W/20260314-115133.jpg">
+<p>Grilled Sandwich</p>
+</div>
+
+<div class="item">
+<img src="https://i.ibb.co/b5pTsPFx/20260314-115136.jpg">
+<p>Chocolate Dessert</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<h2>Why Visit Us</h2>
+
+<div class="features">
+
+<div class="feature">
+<h3>☕ Premium Coffee</h3>
+<p>Freshly brewed coffee made from selected beans.</p>
+</div>
+
+<div class="feature">
+<h3>🍰 Fresh Desserts</h3>
+<p>Delicious desserts prepared daily.</p>
+</div>
+
+<div class="feature">
+<h3>📶 Free Wi-Fi</h3>
+<p>Enjoy free high-speed internet.</p>
+</div>
+
+<div class="feature">
+<h3>🪑 Cozy Ambience</h3>
+<p>A peaceful and comfortable atmosphere.</p>
+</div>
+
+<div class="feature">
+<h3>⚡ Fast Service</h3>
+<p>Quick and friendly customer service.</p>
+</div>
+
+<div class="feature">
+<h3>💰 Affordable Prices</h3>
+<p>Quality food at great prices.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<h2>Gallery</h2>
+<p style="font-size:12px;color:gray;">Swipe to view more →</p>
+
+<div class="scroll-wrapper">
+
+<div class="scroll-track">
+
+<img src="https://i.ibb.co/gZkQrQK2/20260314-115118.jpg" onclick="zoom(this.src)">
+<img src="https://i.ibb.co/LFNRvxP/20260314-115120.jpg" onclick="zoom(this.src)">
+<img src="https://i.ibb.co/XZXGDGr6/20260314-115122.jpg" onclick="zoom(this.src)">
+<img src="https://i.ibb.co/6JNfPBzT/20260314-115125.jpg" onclick="zoom(this.src)">
+
+</div>
+
+</div>
+
+</section>
+
+<section id="offers">
+
+<h2>Special Offers</h2>
+
+<div class="offers">
+<div>Buy 1 Get 1 Free Coffee Monday</div>
+<div>20% Student Discount Friday</div>
+<div>Happy Hour 5-7 PM</div>
+</div>
+
+</section>
+
+<section id="reviews">
+
+<h2>Customer Reviews</h2>
+
+<div class="reviews">
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>Amazing ambience and coffee!</p>
+<b>Rahul</b>
+</div>
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>Perfect place to hang out.</p>
+<b>Sneha</b>
+</div>
+
+<div class="review">
+<div class="stars">★★★★☆</div>
+<p>Good food and quick service.</p>
+<b>Arjun</b>
+</div>
+
+</div>
+
+</section>
+
+<section id="location">
+<h2>Find Us</h2>
+
+<iframe src="https://www.google.com/maps?q=Bhubaneswar&output=embed"></iframe>
+
+<div class="address">
+Cafe Demo<br>
+221 Market Street<br>
+Unit 3, Bhubaneswar<br>
+Odisha, India 751001
+</div>
+
+</section>
+
+<div class="menu-overlay" id="menuOverlay">
+
+<button class="menu-close" onclick="closeMenu()">Close</button>
+
+<div class="menu-content" onclick="event.stopPropagation()">
+
+<img src="https://i.ibb.co/BHLsLhCC/20260314-115139.jpg" class="menu-img">
+<img src="https://i.ibb.co/5xsNwPGF/20260314-115141.jpg" class="menu-img">
+
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeZoom()">
+<img id="zoomImg">
+</div>
+
+<div class="whatsapp-tip">For any inquiry contact us</div>
+<a href="https://wa.me/911234567890" class="whatsapp">💬</a>
+
+<div class="top-btn" onclick="topFunction()">↑</div>
+
+<footer>
+© 2026 Cafe Demo
+</footer>
+
+<script>
+
+let slide=0;
+const slides=document.querySelectorAll(".hero img");
+
+setInterval(()=>{
+slides[slide].classList.remove("active");
+slide=(slide+1)%slides.length;
+slides[slide].classList.add("active");
+},3000);
+
+function openMenu(){
+document.getElementById("menuOverlay").style.display="flex";
+}
+
+function closeMenu(){
+document.getElementById("menuOverlay").style.display="none";
+}
+
+document.getElementById("menuOverlay").addEventListener("click",closeMenu);
+
+function zoom(src){
+document.getElementById("lightbox").style.display="flex";
+document.getElementById("zoomImg").src=src;
+}
+
+function closeZoom(){
+document.getElementById("lightbox").style.display="none";
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+function topFunction(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
